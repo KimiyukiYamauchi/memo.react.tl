@@ -1,75 +1,119 @@
 .container {
-  max-width: 480px;
-  margin: 40px auto;
-  font-family: sans-serif;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .title {
-  font-size: 24px;
+  text-align: center;
+  color: #333333;
+  margin-bottom: 30px;
 }
 
 .form {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .input {
   flex: 1;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.error {
-  border-color: #e53935;
-  background-color: #ffebee;
-}
-
-.errorMessage {
-  color: #e53935;
-  font-size: 14px;
-  margin: 4px 0 0;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
 }
 
 .addButton {
-  padding: 8px 16px;
+  padding: 12px 20px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 .subtitle {
+  margin-top: 30px;
   font-weight: bold;
-  margin-top: 24px;
-}
-
-.empty {
-  color: #999;
 }
 
 .memoList {
-  list-style: none;
   padding: 0;
+  list-style: none;
 }
 
 .memoItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-bottom: 1px solid #eee;
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: #f3f4f6;
+  border-radius: 6px;
+}
+
+.memoContent {
+  width: 100%;
 }
 
 .memoText {
-  margin: 0;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
 }
 
 .date {
-  margin: 4px 0 0;
+  margin: 0 0 12px;
+  color: #666666;
   font-size: 12px;
-  color: #999;
 }
 
 .buttons {
   display: flex;
-  gap: 4px;
-  flex-shrink: 0;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.buttons button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.buttons button:first-child {
+  background-color: #2563eb;
+  color: white;
+}
+
+.buttons button:last-child {
+  background-color: #ef4444;
+  color: white;
+}
+
+.editArea {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.error {
+  border: 2px solid #ef4444;
+  outline: none;
+}
+
+.errorMessage {
+  margin: 6px 0 0;
+  color: #ef4444;
+  font-size: 14px;
+}
+
+.empty {
+  padding: 20px;
+  color: #777777;
+  text-align: center;
+  background-color: #f9fafb;
+  border-radius: 6px;
 }
