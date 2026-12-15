@@ -1,11 +1,12 @@
 .container {
-  max-width: 480px;
+  max-width: 500px;
   margin: 40px auto;
-  font-family: sans-serif;
+  padding: 16px;
 }
 
 .title {
   font-size: 24px;
+  margin-bottom: 20px;
 }
 
 .form {
@@ -15,33 +16,35 @@
 
 .input {
   flex: 1;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  font-size: 16px;
 }
 
-.error {
-  border-color: #e53935;
-  background-color: #ffebee;
+.errorInput {
+  border: 2px solid red;
 }
 
 .errorMessage {
-  color: #e53935;
+  color: red;
   font-size: 14px;
-  margin: 4px 0 0;
+  margin-top: 6px;
 }
 
 .addButton {
   padding: 8px 16px;
+  cursor: pointer;
 }
 
 .subtitle {
   font-weight: bold;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
-.empty {
-  color: #999;
+.emptyMessage {
+  color: #888;
+  margin-top: 20px;
 }
 
 .memoList {
@@ -53,23 +56,46 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: 12px;
+  padding: 12px 8px;
   border-bottom: 1px solid #eee;
 }
 
 .memoText {
-  margin: 0;
+  margin: 0 0 6px;
+  font-size: 16px;
 }
 
 .date {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: 0;
   color: #999;
+  font-size: 12px;
 }
 
 .buttons {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
+}
+
+.buttons button {
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.editForm {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 500px) {
+  .memoItem {
+    flex-wrap: wrap;
+  }
+
+  .editForm {
+    flex-wrap: wrap;
+  }
 }
