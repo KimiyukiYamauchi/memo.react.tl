@@ -79,6 +79,23 @@
   flex-shrink: 0;
 }
 
+.editButton,
+.deleteButton {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.editButton {
+  background-color: #2e7d32;
+}
+
+.deleteButton {
+  background-color: #c62828;
+}
+
 .editForm {
   display: flex;
   flex: 1;

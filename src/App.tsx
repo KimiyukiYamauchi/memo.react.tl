@@ -138,10 +138,15 @@ function App() {
                       </p>
                     </div>
                     <div className={styles.buttons}>
-                      <button type="button" onClick={() => startEditing(memo)}>
+                      <button
+                        className={styles.editButton}
+                        type="button"
+                        onClick={() => startEditing(memo)}
+                      >
                         編集
                       </button>
                       <button
+                        className={styles.deleteButton}
                         type="button"
                         onClick={() => deleteMemo(memo.id)}
                       >
