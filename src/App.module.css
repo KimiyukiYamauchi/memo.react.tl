@@ -15,9 +15,14 @@
 
 .input {
   flex: 1;
+  min-width: 0;
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
+}
+
+.input:focus {
+  outline-color: #666;
 }
 
 .error {
@@ -72,4 +77,20 @@
   display: flex;
   gap: 4px;
   flex-shrink: 0;
+}
+
+.editForm {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.editForm .input {
+  min-width: 120px;
+}
+
+.editForm .errorMessage {
+  flex-basis: 100%;
 }
