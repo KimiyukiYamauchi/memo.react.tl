@@ -1,75 +1,252 @@
-.container {
-  max-width: 480px;
-  margin: 40px auto;
-  font-family: sans-serif;
+/* ===== CYBER MEMO ===== */
+
+:global(body) {
+  margin: 0;
+  min-height: 100vh;
+  color: #e2f5ff;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #050912;
+  background-image:
+    linear-gradient(#00d9ff09 1px, transparent 1px),
+    linear-gradient(90deg, #00d9ff09 1px, transparent 1px),
+    radial-gradient(ellipse at top, #102b45, transparent 65%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    100% 100%;
 }
 
-.title {
-  font-size: 24px;
+.container {
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 32px));
+  margin: 80px auto;
+  padding: 36px;
+  background: rgba(9, 19, 33, 0.94);
+  border: 1px solid #00d9ff60;
+  border-radius: 16px;
+  box-shadow:
+    0 0 40px #00d9ff15,
+    inset 0 0 30px #00d9ff05;
 }
+
+/* タイトル */
+
+.title {
+  margin: 0 0 32px;
+  color: #00e5ff;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 18px #00d9ff80;
+}
+
+.title::before {
+  content: "SYSTEM ONLINE // 01";
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #638da6;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: 20px;
+  background: linear-gradient(90deg, #00e5ff, transparent);
+}
+
+/* 入力フォーム */
 
 .form {
   display: flex;
-  gap: 8px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .input {
+  box-sizing: border-box;
   flex: 1;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  min-width: 0;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #25465d;
+  border-radius: 6px;
+  background: #050d18;
+  color: #e2f5ff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.input::placeholder {
+  color: #56768d;
+}
+
+.input:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 14px #00d9ff30;
 }
 
 .error {
-  border-color: #e53935;
-  background-color: #ffebee;
+  border-color: #ff3864 !important;
+  box-shadow: 0 0 12px #ff386440;
 }
 
-.errorMessage {
-  color: #e53935;
-  font-size: 14px;
-  margin: 4px 0 0;
-}
+/* 追加ボタン */
 
 .addButton {
-  padding: 8px 16px;
+  padding: 12px 26px;
+  border: 1px solid #00e5ff;
+  border-radius: 6px;
+  background: #00d9ff18;
+  color: #00e5ff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
 }
+
+.addButton:hover {
+  background: #00e5ff;
+  color: #050912;
+  box-shadow: 0 0 22px #00e5ff70;
+}
+
+.addButton:active {
+  transform: scale(0.96);
+}
+
+/* メモ一覧 */
 
 .subtitle {
-  font-weight: bold;
-  margin-top: 24px;
-}
-
-.empty {
-  color: #999;
+  margin-top: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #00d9ff30;
+  color: #8adff5;
+  font-size: 16px;
+  letter-spacing: 2px;
 }
 
 .memoList {
-  list-style: none;
   padding: 0;
+  list-style: none;
 }
 
 .memoItem {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-bottom: 1px solid #eee;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 20px;
+  border: 1px solid #16384d;
+  border-left: 3px solid #00d9ff;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #102438, #091321);
+  transition: 0.25s;
+  animation: appear 0.3s ease-out;
+}
+
+.memoItem:hover {
+  border-color: #00d9ff80;
+  box-shadow: 0 0 18px #00d9ff15;
+  transform: translateY(-2px);
+}
+
+.memoItem > div:first-child {
+  flex: 1;
+  min-width: 0;
 }
 
 .memoText {
-  margin: 0;
+  margin: 0 0 8px;
+  color: #e2f5ff;
+  font-size: 16px;
+  overflow-wrap: anywhere;
 }
 
 .date {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
+  color: #648ca6;
   font-size: 12px;
-  color: #999;
+  letter-spacing: 1px;
 }
+
+/* 編集・削除ボタン */
 
 .buttons {
   display: flex;
-  gap: 4px;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.buttons button {
+  padding: 8px 14px;
+  border: 1px solid #00d9ff50;
+  border-radius: 5px;
+  background: transparent;
+  color: #00d9ff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.buttons button:hover {
+  background: #00d9ff20;
+  box-shadow: 0 0 12px #00d9ff30;
+}
+
+.buttons button:last-child {
+  border-color: #ff386450;
+  color: #ff5478;
+}
+
+.buttons button:last-child:hover {
+  background: #ff386420;
+  box-shadow: 0 0 12px #ff386440;
+}
+
+.buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* アニメーション */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+  .container {
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .memoItem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buttons {
+    justify-content: flex-end;
+  }
+
+  .addButton {
+    padding: 12px 16px;
+  }
 }
