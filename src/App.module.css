@@ -73,3 +73,56 @@
   gap: 4px;
   flex-shrink: 0;
 }
+
+
+/* 入力エラー時の赤枠 */
+.errorInput {
+  border: 2px solid red;
+}
+
+/* エラーメッセージ */
+.errorMessage {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* 編集中の入力欄 */
+.memoItem input {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.addButton {
+  background-color: #f28ab2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.addButton:hover {
+  background-color: #e66b9a;
+}
+
+/* 編集ボタン */
+.buttons button:first-child {
+  background-color: #d9f0ff;
+  color: #4682a9;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 削除ボタン */
+.buttons button:last-child {
+  background-color: #ffe0eb;
+  color: #d66b91;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
